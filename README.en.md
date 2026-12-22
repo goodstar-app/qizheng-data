@@ -101,7 +101,7 @@ The quoted historical texts are in the public domain.
 
 ## Citation
 
-> GoodStar. Qizheng Siyu Data, version 1.0.0. https://goodstar.app
+> GoodStar. Qizheng Siyu Data, version 1.0.0. DOI: 10.5281/zenodo.25520779. https://goodstar.app
 
 Other citation formats can be generated from `CITATION.cff`.
 

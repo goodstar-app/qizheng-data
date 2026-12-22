@@ -101,7 +101,7 @@
 
 ## 引用格式
 
-> GoodStar，七政四余数表，版本 1.0.0，https://goodstar.app
+> GoodStar，七政四余数表，版本 1.0.0，DOI: 10.5281/zenodo.25520779，https://goodstar.app
 
 BibTeX 等格式可由 `CITATION.cff` 导出。
 
