@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The forty charts of Zheng's Case Book 《郑氏星案》四十盘",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "One citation of a classical text\n一条古籍出处",
+      "properties": {
+        "book": {
+          "type": "string",
+          "enum": ["张果星宗", "星学大成", "元史", "明史"],
+          "description": "Book\n书名"
+        },
+        "edition": {
+          "type": "string",
+          "enum": ["四库全书", "古今图书集成", "百衲本"],
+          "description": "Edition followed: the Wenyuange Siku Quanshu copy for Xingxue Dacheng and Ming Shi, the Gujin Tushu Jicheng copy for Zhang Guo Xingzong, the Baina facsimile of the Hongwu printing for Yuan Shi\n所据本子：星学大成、明史用文渊阁四库全书本，张果星宗用古今图书集成·博物汇编·艺术典·星命部所收本，元史用百衲本（影印明洪武刊本）"
+        },
+        "juan": {
+          "type": "string",
+          "description": "Juan (volume) number in that edition\n所据本子的卷，四库全书本如「卷一」，古今图书集成本如「第五百六十八卷」"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the section or figure in that edition\n所据本子的篇名或图名"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "figure"],
+          "description": "text: a passage quoted from the book; figure: a table or diagram whose cells are written out in text\ntext：原文摘句；figure：书中图表，text 是把图表的内容逐格写成的文字"
+        },
+        "url": {
+          "type": "string",
+          "description": "Page of that edition on Chinese Wikisource, or the scan on Wikimedia Commons for figures and for Yuan Shi\n所据本子在维基文库的网页；图表不在网页上的与元史，给 Wikimedia Commons 的扫描页"
+        },
+        "text": {
+          "type": "string",
+          "description": "Original text as printed in that edition, without punctuation; 〈〉 marks small-character notes\n原文，照所据本子的字，不加标点；〈〉里是双行小字"
+        },
+        "note": {
+          "type": "string",
+          "description": "Textual variants and remarks\n异文与说明"
+        }
+      },
+      "required": ["book", "edition", "juan", "title", "kind", "url", "text"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "description": "The forty charts of Zheng's Case Book\n《郑氏星案》四十盘",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path of the JSON Schema of this file\n本文件的 JSON Schema 的相对路径"
+    },
+    "id": {
+      "const": "zheng-charts",
+      "description": "File identifier\n文件代号"
+    },
+    "title": {
+      "type": "string",
+      "description": "Chinese title\n中文名"
+    },
+    "titleEn": {
+      "type": "string",
+      "description": "English title\n英文名"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the data package\n数据包版本号"
+    },
+    "generated": {
+      "type": "string",
+      "description": "Date the data was last changed\n数据最后一次修改的日期",
+      "format": "date"
+    },
+    "license": {
+      "type": "string",
+      "description": "Licence\n许可"
+    },
+    "attribution": {
+      "type": "string",
+      "description": "Attribution line\n署名写法"
+    },
+    "method": {
+      "type": "string",
+      "description": "Conventions and how to use the numbers\n用法与口径"
+    },
+    "methodEn": {
+      "type": "string",
+      "description": "English version of method\nmethod 的英文"
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "One chart\n一张盘",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "Chart number in the order of the book\n盘号，照书里的次序"
+          },
+          "juan": {
+            "type": "string",
+            "description": "Juan of Gujin Tushu Jicheng\n古今图书集成的卷"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the section\n篇名"
+          },
+          "scanPage": {
+            "type": "integer",
+            "description": "Page of the scan\n所在书影的页"
+          },
+          "scanUrl": {
+            "type": "string",
+            "description": "URL of the scan\n书影网址"
+          },
+          "printed": {
+            "type": "object",
+            "description": "What the book prints\n书上印的",
+            "properties": {
+              "pillars": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Four pillars: year, month, day, hour\n四柱，年、月、日、时"
+              },
+              "sex": {
+                "type": ["string", "null"],
+                "enum": ["女", null],
+                "description": "女 (female) where the chart is headed 女命; null where the book does not say\n图上印「女命」的写女；没有标的为 null"
+              },
+              "lifePalace": {
+                "type": "string",
+                "enum": ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+                "description": "Branch of the life palace\n命宫"
+              },
+              "lifeMansion": {
+                "type": "string",
+                "description": "Mansion of the life degree\n命度在哪一宿"
+              },
+              "lifeDegree": {
+                "type": "integer",
+                "description": "Degree of the life degree within that mansion\n命度入宿的度数"
+              },
+              "stars": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "description": "One star\n一颗星",
+                  "properties": {
+                    "star": {
+                      "type": "string",
+                      "description": "Star: 日 Sun, 月 Moon, 水 Mercury, 金 Venus, 火 Mars, 木 Jupiter, 土 Saturn, 炁 Ziqi, 孛 Yuebei, 罗 Luohou, 计 Jidu\n星名"
+                    },
+                    "mansion": {
+                      "type": ["string", "null"],
+                      "description": "Mansion; null where the two passes disagree or only one read it\n宿；两遍读数不一致或只读到一遍的为 null"
+                    },
+                    "degree": {
+                      "type": ["integer", "null"],
+                      "description": "Degree within the mansion, 0 where 初 is printed; null where the two passes disagree or only one read it\n入宿的度数，图上印「初」的为 0；两遍读数不一致或只读到一遍的为 null"
+                    },
+                    "palace": {
+                      "type": ["string", "null"],
+                      "enum": ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", null],
+                      "description": "Palace in which the star is printed, recorded by the second pass only\n印在哪一宫，只有第二遍记了"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["agreed", "degreeDiffers", "mansionDiffers", "singleReading", "unread"],
+                      "description": "agreed: both passes agree; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass\nagreed 两遍相同；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出"
+                    },
+                    "doubtful": {
+                      "type": "boolean",
+                      "description": "The two passes agree, but one of them marked the print as unclear\n两遍读数相同，但有一遍记了字迹不清"
+                    },
+                    "readings": {
+                      "type": "array",
+                      "items": {
+                        "type": ["string", "null"]
+                      },
+                      "description": "What the first and second pass read; null where a pass read nothing, ? where a character is unclear\n第一遍、第二遍各读成什么；null 是那一遍没有读出，? 是认不清"
+                    }
+                  },
+                  "required": ["star", "mansion", "degree", "palace", "status", "doubtful", "readings"],
+                  "additionalProperties": false
+                },
+                "description": "The eleven luminaries\n十一曜"
+              },
+              "limits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "description": "One major limit\n一段大限",
+                  "properties": {
+                    "house": {
+                      "type": "string",
+                      "description": "House: 相貌 appearance, 福德 fortune, 官禄 office, 迁移 travel, 疾厄 illness, 夫妻 marriage, 奴仆 servants\n人事宫"
+                    },
+                    "age": {
+                      "type": ["integer", "null"],
+                      "description": "Age (counted from 1 at birth) at which the limit enters this palace; null where it cannot be read\n行到这一宫的岁数，虚岁；认不清的为 null"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["agreed", "differs", "unclear", "blank"],
+                      "description": "agreed: both passes agree; differs: they disagree; unclear: at least one pass could not read it in full; blank: neither pass saw a number\nagreed 两遍相同；differs 两遍不同；unclear 至少一遍认不全；blank 两遍都没有看到数字"
+                    },
+                    "doubtful": {
+                      "type": "boolean",
+                      "description": "The two passes agree, but one of them marked the print as unclear\n两遍读数相同，但有一遍记了字迹不清"
+                    },
+                    "readings": {
+                      "type": "array",
+                      "items": {
+                        "type": ["string", "null"]
+                      },
+                      "description": "What the first and second pass read; null where a pass read nothing, ? where a character is unclear\n第一遍、第二遍各读成什么；null 是那一遍没有读出，? 是认不清"
+                    }
+                  },
+                  "required": ["house", "age", "status", "doubtful", "readings"],
+                  "additionalProperties": false
+                },
+                "description": "Starting ages of the major limits after the life palace\n出命宫以后各段大限的起岁"
+              }
+            },
+            "required": ["pillars", "sex", "lifePalace", "lifeMansion", "lifeDegree", "stars", "limits"],
+            "additionalProperties": false
+          },
+          "inferred": {
+            "type": "object",
+            "description": "Inferred by GoodStar; not in the book\nGoodStar 推定的，书上没有",
+            "properties": {
+              "calendar": {
+                "type": "string",
+                "enum": ["julian"],
+                "description": "Calendar: Julian\n历法：儒略历"
+              },
+              "date": {
+                "type": "string",
+                "description": "Date, year-month-day\n日期，年-月-日"
+              },
+              "hour": {
+                "type": "number",
+                "description": "Local mean time in hours, the middle of the double hour; 0.5 for 子\n地方平时，取时辰的正中；子时取零时半"
+              },
+              "jdUt": {
+                "type": "number",
+                "description": "Julian Day in UT, taking longitude 120.65° E\nUT 儒略日，经度取东经 120.65 度"
+              },
+              "note": {
+                "type": "string",
+                "description": "Why the inference is less certain\n推定把握较低的缘故"
+              },
+              "noteEn": {
+                "type": "string",
+                "description": "English version of note\nnote 的英文"
+              }
+            },
+            "required": ["calendar", "date", "hour", "jdUt"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["number", "juan", "title", "scanPage", "scanUrl", "printed", "inferred"],
+        "additionalProperties": false
+      },
+      "description": "The forty charts\n四十张盘"
+    }
+  },
+  "required": ["$schema", "id", "title", "titleEn", "version", "generated", "license", "attribution", "method", "methodEn", "charts"],
+  "additionalProperties": false
+}

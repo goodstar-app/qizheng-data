@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Determinative stars of the 28 lunar mansions 二十八宿距星",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "One citation of a classical text\n一条古籍出处",
+      "properties": {
+        "book": {
+          "type": "string",
+          "enum": ["张果星宗", "星学大成", "元史", "明史"],
+          "description": "Book\n书名"
+        },
+        "edition": {
+          "type": "string",
+          "enum": ["四库全书", "古今图书集成", "百衲本"],
+          "description": "Edition followed: the Wenyuange Siku Quanshu copy for Xingxue Dacheng and Ming Shi, the Gujin Tushu Jicheng copy for Zhang Guo Xingzong, the Baina facsimile of the Hongwu printing for Yuan Shi\n所据本子：星学大成、明史用文渊阁四库全书本，张果星宗用古今图书集成·博物汇编·艺术典·星命部所收本，元史用百衲本（影印明洪武刊本）"
+        },
+        "juan": {
+          "type": "string",
+          "description": "Juan (volume) number in that edition\n所据本子的卷，四库全书本如「卷一」，古今图书集成本如「第五百六十八卷」"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the section or figure in that edition\n所据本子的篇名或图名"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "figure"],
+          "description": "text: a passage quoted from the book; figure: a table or diagram whose cells are written out in text\ntext：原文摘句；figure：书中图表，text 是把图表的内容逐格写成的文字"
+        },
+        "url": {
+          "type": "string",
+          "description": "Page of that edition on Chinese Wikisource, or the scan on Wikimedia Commons for figures and for Yuan Shi\n所据本子在维基文库的网页；图表不在网页上的与元史，给 Wikimedia Commons 的扫描页"
+        },
+        "text": {
+          "type": "string",
+          "description": "Original text as printed in that edition, without punctuation; 〈〉 marks small-character notes\n原文，照所据本子的字，不加标点；〈〉里是双行小字"
+        },
+        "note": {
+          "type": "string",
+          "description": "Textual variants and remarks\n异文与说明"
+        }
+      },
+      "required": ["book", "edition", "juan", "title", "kind", "url", "text"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "description": "Determinative stars of the 28 lunar mansions\n二十八宿距星",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path of the JSON Schema of this file\n本文件的 JSON Schema 的相对路径"
+    },
+    "id": {
+      "const": "mansion-stars",
+      "description": "File identifier\n文件代号"
+    },
+    "title": {
+      "type": "string",
+      "description": "Chinese title\n中文名"
+    },
+    "titleEn": {
+      "type": "string",
+      "description": "English title\n英文名"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the data package\n数据包版本号"
+    },
+    "generated": {
+      "type": "string",
+      "description": "Date the data was last changed\n数据最后一次修改的日期",
+      "format": "date"
+    },
+    "license": {
+      "type": "string",
+      "description": "Licence\n许可"
+    },
+    "attribution": {
+      "type": "string",
+      "description": "Attribution line\n署名写法"
+    },
+    "method": {
+      "type": "string",
+      "description": "Conventions and how to use the numbers\n用法与口径"
+    },
+    "methodEn": {
+      "type": "string",
+      "description": "English version of method\nmethod 的英文"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Source catalogue\n星表出处",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the catalogue\n星表名"
+          },
+          "author": {
+            "type": "string",
+            "description": "Author\n作者"
+          },
+          "publisher": {
+            "type": "string",
+            "description": "Publisher\n发布者"
+          },
+          "published": {
+            "type": "string",
+            "description": "Date published\n发布日期"
+          },
+          "doi": {
+            "type": "string",
+            "description": "DOI\nDOI"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL\n网址"
+          },
+          "file": {
+            "type": "string",
+            "description": "File used\n所用的文件"
+          },
+          "license": {
+            "type": "string",
+            "description": "Licence\n许可"
+          },
+          "attribution": {
+            "type": "string",
+            "description": "Attribution line\n署名写法"
+          },
+          "fetched": {
+            "type": "string",
+            "description": "Date downloaded\n下载日期"
+          }
+        },
+        "required": ["title", "doi", "url", "license", "attribution", "fetched"],
+        "additionalProperties": false
+      },
+      "description": "Source catalogue\n星表出处"
+    },
+    "standard": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Determinative star of one mansion\n一宿的距星",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the mansion\n宿的英文代号"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the mansion\n宿名"
+          },
+          "designation": {
+            "type": "string",
+            "description": "Bayer or Flamsteed designation\n拜耳或弗兰斯蒂德名"
+          },
+          "hip": {
+            "type": "integer",
+            "description": "Hipparcos number\n依巴谷星表编号"
+          },
+          "ra": {
+            "type": "number",
+            "description": "Right ascension, degrees\n赤经，度"
+          },
+          "dec": {
+            "type": "number",
+            "description": "Declination, degrees\n赤纬，度"
+          },
+          "pmRa": {
+            "type": "number",
+            "description": "Proper motion in right ascension, mas/yr, including the cos(dec) factor\n赤经自行，毫角秒每年，已乘赤纬余弦"
+          },
+          "pmDec": {
+            "type": "number",
+            "description": "Proper motion in declination, mas/yr\n赤纬自行，毫角秒每年"
+          }
+        },
+        "required": ["id", "name", "designation", "hip", "ra", "dec", "pmRa", "pmDec"],
+        "additionalProperties": false
+      },
+      "description": "Standard modern determinative stars, 28 entries starting from 娄\n标准今距星，娄宿起 28 项"
+    },
+    "historical": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Determinative star of one mansion\n一宿的距星",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the mansion\n宿的英文代号"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the mansion\n宿名"
+          },
+          "designation": {
+            "type": "string",
+            "description": "Bayer or Flamsteed designation\n拜耳或弗兰斯蒂德名"
+          },
+          "hip": {
+            "type": "integer",
+            "description": "Hipparcos number\n依巴谷星表编号"
+          },
+          "ra": {
+            "type": "number",
+            "description": "Right ascension, degrees\n赤经，度"
+          },
+          "dec": {
+            "type": "number",
+            "description": "Declination, degrees\n赤纬，度"
+          },
+          "pmRa": {
+            "type": "number",
+            "description": "Proper motion in right ascension, mas/yr, including the cos(dec) factor\n赤经自行，毫角秒每年，已乘赤纬余弦"
+          },
+          "pmDec": {
+            "type": "number",
+            "description": "Proper motion in declination, mas/yr\n赤纬自行，毫角秒每年"
+          }
+        },
+        "required": ["id", "name", "designation", "hip", "ra", "dec", "pmRa", "pmDec"],
+        "additionalProperties": false
+      },
+      "description": "Determinative stars of the Yuan-dynasty Shoushi calendar where they differ\n另一说的距星"
+    }
+  },
+  "required": ["$schema", "id", "title", "titleEn", "version", "generated", "license", "attribution", "method", "methodEn", "sources", "standard", "historical"],
+  "additionalProperties": false
+}

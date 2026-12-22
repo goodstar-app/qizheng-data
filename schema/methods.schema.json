@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules for the life palace, the life degree and Ziqi 命宫、命度与紫炁的起法",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "One citation of a classical text\n一条古籍出处",
+      "properties": {
+        "book": {
+          "type": "string",
+          "enum": ["张果星宗", "星学大成", "元史", "明史"],
+          "description": "Book\n书名"
+        },
+        "edition": {
+          "type": "string",
+          "enum": ["四库全书", "古今图书集成", "百衲本"],
+          "description": "Edition followed: the Wenyuange Siku Quanshu copy for Xingxue Dacheng and Ming Shi, the Gujin Tushu Jicheng copy for Zhang Guo Xingzong, the Baina facsimile of the Hongwu printing for Yuan Shi\n所据本子：星学大成、明史用文渊阁四库全书本，张果星宗用古今图书集成·博物汇编·艺术典·星命部所收本，元史用百衲本（影印明洪武刊本）"
+        },
+        "juan": {
+          "type": "string",
+          "description": "Juan (volume) number in that edition\n所据本子的卷，四库全书本如「卷一」，古今图书集成本如「第五百六十八卷」"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the section or figure in that edition\n所据本子的篇名或图名"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "figure"],
+          "description": "text: a passage quoted from the book; figure: a table or diagram whose cells are written out in text\ntext：原文摘句；figure：书中图表，text 是把图表的内容逐格写成的文字"
+        },
+        "url": {
+          "type": "string",
+          "description": "Page of that edition on Chinese Wikisource, or the scan on Wikimedia Commons for figures and for Yuan Shi\n所据本子在维基文库的网页；图表不在网页上的与元史，给 Wikimedia Commons 的扫描页"
+        },
+        "text": {
+          "type": "string",
+          "description": "Original text as printed in that edition, without punctuation; 〈〉 marks small-character notes\n原文，照所据本子的字，不加标点；〈〉里是双行小字"
+        },
+        "note": {
+          "type": "string",
+          "description": "Textual variants and remarks\n异文与说明"
+        }
+      },
+      "required": ["book", "edition", "juan", "title", "kind", "url", "text"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "description": "Rules for the life palace, the life degree and Ziqi\n命宫、命度与紫炁的起法",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path of the JSON Schema of this file\n本文件的 JSON Schema 的相对路径"
+    },
+    "id": {
+      "const": "methods",
+      "description": "File identifier\n文件代号"
+    },
+    "title": {
+      "type": "string",
+      "description": "Chinese title\n中文名"
+    },
+    "titleEn": {
+      "type": "string",
+      "description": "English title\n英文名"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the data package\n数据包版本号"
+    },
+    "generated": {
+      "type": "string",
+      "description": "Date the data was last changed\n数据最后一次修改的日期",
+      "format": "date"
+    },
+    "license": {
+      "type": "string",
+      "description": "Licence\n许可"
+    },
+    "attribution": {
+      "type": "string",
+      "description": "Attribution line\n署名写法"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "One rule\n一项起法",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable identifier\n英文代号，分配后不改"
+          },
+          "name": {
+            "type": "string",
+            "description": "Standard Chinese name\n中文标准名"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Constants used by the rule: periodDays, days per revolution; daysPerDegree, days per ancient degree; afterSolsticeDays, days since the start of 箕 at the epoch\n起法用到的常数：periodDays 周天日数，daysPerDegree 行一古度的日数，afterSolsticeDays 历元时已过箕宿初度的日数"
+          },
+          "method": {
+            "type": "string",
+            "description": "How the item is computed or used\n起法或用法"
+          },
+          "methodEn": {
+            "type": "string",
+            "description": "English version of method\nmethod 的英文"
+          },
+          "decided": {
+            "type": "string",
+            "description": "What the books leave unstated and GoodStar decided\n书里没有写明、由 GoodStar 定下的部分"
+          },
+          "decidedEn": {
+            "type": "string",
+            "description": "English version of decided\ndecided 的英文"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source",
+              "description": "One citation\n一条出处"
+            },
+            "description": "Citations, at least one\n出处，至少一条"
+          },
+          "otherReadings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source",
+              "description": "One citation\n一条出处"
+            },
+            "description": "Differing statements in the books, not the ones adopted here\n书里的另一说，不是 values 或 method 采用的说法"
+          }
+        },
+        "required": ["id", "method", "methodEn", "name", "sources"],
+        "additionalProperties": false
+      },
+      "description": "Rules\n起法"
+    }
+  },
+  "required": ["$schema", "id", "title", "titleEn", "version", "generated", "license", "attribution", "items"],
+  "additionalProperties": false
+}
