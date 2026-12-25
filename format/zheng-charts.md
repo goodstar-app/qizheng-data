@@ -47,11 +47,16 @@
 | Field 字段 | Type 类型 | Required 必填 | Description 说明 |
 |---|---|---|---|
 | `star` | string | ✓ | Star: 日 Sun, 月 Moon, 水 Mercury, 金 Venus, 火 Mars, 木 Jupiter, 土 Saturn, 炁 Ziqi, 孛 Yuebei, 罗 Luohou, 计 Jidu<br>星名 |
-| `mansion` | string / null | ✓ | Mansion; null where the two passes disagree or only one read it<br>宿；两遍读数不一致或只读到一遍的为 null |
-| `degree` | integer / null | ✓ | Degree within the mansion, 0 where 初 is printed; null where the two passes disagree or only one read it<br>入宿的度数，图上印「初」的为 0；两遍读数不一致或只读到一遍的为 null |
-| `palace` | "子" / "丑" / "寅" / "卯" / "辰" / "巳" / "午" / "未" / "申" / "酉" / "戌" / "亥" / null | ✓ | Palace in which the star is printed, recorded by the second pass only<br>印在哪一宫，只有第二遍记了 |
-| `status` | "agreed" / "degreeDiffers" / "mansionDiffers" / "singleReading" / "unread" | ✓ | agreed: both passes agree; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass<br>agreed 两遍相同；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出 |
-| `doubtful` | boolean | ✓ | The two passes agree, but one of them marked the print as unclear<br>两遍读数相同，但有一遍记了字迹不清 |
+| `mansion` | string / null | ✓ | Mansion; null where none is printed or it cannot be read<br>宿；没有印或认不清的为 null |
+| `degree` | integer / null | ✓ | Degree within the mansion, 0 where 初 is printed; null where none is printed or it cannot be read<br>入宿的度数，图上印「初」的为 0；没有印或认不清的为 null |
+| `palace` | "子" / "丑" / "寅" / "卯" / "辰" / "巳" / "午" / "未" / "申" / "酉" / "戌" / "亥" / null | ✓ | Palace in which the star is printed<br>印在哪一宫 |
+| `status` | "agreed" / "collated" / "noDegree" / "absent" / "degreeDiffers" / "mansionDiffers" / "singleReading" / "unread" | ✓ | agreed: both passes agree; collated: settled by collating the two editions; noDegree: the mansion is printed without a degree; absent: the star is printed in neither edition; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass<br>agreed 两遍相同；collated 经两种版本对校；noDegree 只印宿名，没有印度数；absent 两种版本都没有印这颗星；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出 |
+| `source` | "tushu" / "ming" / null | ✓ | Edition the value is taken from: tushu, Gujin Tushu Jicheng; ming, the Ming printing; null where there is no value<br>取值所据的版本：tushu 是《古今图书集成》，ming 是明刻本；没有取值的为 null |
+| `ming` | string / null | ✓ | Reading of the Ming printing, given only for collated positions; an empty string where nothing is printed, a mansion alone where no degree is printed, null where illegible or not collated<br>明刻本所印，只有对校过的才写；空串是没有印，只有宿名的是没有印度数，认不清或没有对校的为 null |
+| `emended` | string / null | ✓ | Corrected mansion and degree where the book is in error; null otherwise<br>原书印错的，校正后的宿与度；没有校正的为 null |
+| `basis` | string / null | ✓ | Grounds for the correction, in Chinese<br>校正的依据 |
+| `basisEn` | string / null | ✓ | Grounds for the correction, in English<br>校正依据的英文 |
+| `doubtful` | boolean | ✓ | The print remains doubtful<br>字迹仍有疑问 |
 | `readings` | (string / null)[] | ✓ | What the first and second pass read; null where a pass read nothing, ? where a character is unclear<br>第一遍、第二遍各读成什么；null 是那一遍没有读出，? 是认不清 |
 
 ## charts.printed.limits

@@ -35,9 +35,9 @@ configs:
 
 # 七政四余数表 Qizheng Siyu Data
 
-本数据集收录七政四余排盘所用的宿度、量天尺、起法与古籍数表，并附《郑氏星案》所载四十张元代星盘，各项均注明出处。版本 1.0.0，由 [GoodStar](https://goodstar.app) 整理。
+本数据集收录七政四余排盘所用的宿度、量天尺、起法与古籍数表，并附《郑氏星案》所载四十张元代星盘，各项均注明出处。版本 1.1.0，由 [GoodStar](https://goodstar.app) 整理。
 
-Reference tables for Qizheng Siyu (七政四余), a Chinese horoscopic astrology: mansion widths, the graduated ruler for the life degree (量天尺), rules and tables from the classical texts, and transcriptions of forty Yuan-dynasty charts, each with its source. Version 1.0.0, compiled by [GoodStar](https://goodstar.app).
+Reference tables for Qizheng Siyu (七政四余), a Chinese horoscopic astrology: mansion widths, the graduated ruler for the life degree (量天尺), rules and tables from the classical texts, and transcriptions of forty Yuan-dynasty charts, each with its source. Version 1.1.0, compiled by [GoodStar](https://goodstar.app).
 
 ## 子集 Subsets
 
@@ -79,9 +79,9 @@ Data with citations of the original texts is provided as JSON in `data/`, with J
 
 ## 数据说明 Notes
 
-《郑氏星案》的数值由人工智能依书影识读两遍，并经人工对照书影校核，两遍是否一致记于 `status` 字段，出生时刻为 GoodStar 推定。四十张星盘均属元代，紫炁没有对应的天体，其现代位置未经验证。
+《郑氏星案》的数值由人工智能依书影识读两遍，并经人工对照书影校核，有出入与从缺之处由人工智能另与明刻本对校，校读情形记于 `status` 字段，出生时刻为 GoodStar 推定。四十张星盘均属元代，紫炁没有对应的天体，其现代位置未经验证。
 
-The values of the forty charts were transcribed from the scans twice by an AI model and checked against the scans by a human reader; agreement between the two transcriptions is recorded in `status`. Birth times are inferred by GoodStar. All forty charts are from the Yuan dynasty. Ziqi corresponds to no celestial body, and its modern position has not been verified.
+The values of the forty charts were transcribed from the scans twice by an AI model and checked against the scans by a human reader; positions that differed or were unclear were collated by an AI model with a Ming printing. The state of each reading is recorded in `status`. Birth times are inferred by GoodStar. All forty charts are from the Yuan dynasty. Ziqi corresponds to no celestial body, and its modern position has not been verified.
 
 ## 许可与引用 Licence and citation
 
@@ -93,8 +93,8 @@ Licensed under CC BY 4.0. Please credit GoodStar and link to https://goodstar.ap
 
 引用格式 Citation:
 
-> GoodStar，七政四余数表，版本 1.0.0，DOI: 10.5281/zenodo.25520779，https://goodstar.app
+> GoodStar，七政四余数表，版本 1.1.0，DOI: 10.5281/zenodo.25520779，https://goodstar.app
 
-> GoodStar. Qizheng Siyu Data, version 1.0.0. DOI: 10.5281/zenodo.25520779. https://goodstar.app
+> GoodStar. Qizheng Siyu Data, version 1.1.0. DOI: 10.5281/zenodo.25520779. https://goodstar.app
 
 勘误请提交至 [GitHub](https://github.com/goodstar-app/qizheng-data)。Corrections: [GitHub](https://github.com/goodstar-app/qizheng-data).

@@ -157,25 +157,46 @@
                     },
                     "mansion": {
                       "type": ["string", "null"],
-                      "description": "Mansion; null where the two passes disagree or only one read it\n宿；两遍读数不一致或只读到一遍的为 null"
+                      "description": "Mansion; null where none is printed or it cannot be read\n宿；没有印或认不清的为 null"
                     },
                     "degree": {
                       "type": ["integer", "null"],
-                      "description": "Degree within the mansion, 0 where 初 is printed; null where the two passes disagree or only one read it\n入宿的度数，图上印「初」的为 0；两遍读数不一致或只读到一遍的为 null"
+                      "description": "Degree within the mansion, 0 where 初 is printed; null where none is printed or it cannot be read\n入宿的度数，图上印「初」的为 0；没有印或认不清的为 null"
                     },
                     "palace": {
                       "type": ["string", "null"],
                       "enum": ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", null],
-                      "description": "Palace in which the star is printed, recorded by the second pass only\n印在哪一宫，只有第二遍记了"
+                      "description": "Palace in which the star is printed\n印在哪一宫"
                     },
                     "status": {
                       "type": "string",
-                      "enum": ["agreed", "degreeDiffers", "mansionDiffers", "singleReading", "unread"],
-                      "description": "agreed: both passes agree; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass\nagreed 两遍相同；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出"
+                      "enum": ["agreed", "collated", "noDegree", "absent", "degreeDiffers", "mansionDiffers", "singleReading", "unread"],
+                      "description": "agreed: both passes agree; collated: settled by collating the two editions; noDegree: the mansion is printed without a degree; absent: the star is printed in neither edition; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass\nagreed 两遍相同；collated 经两种版本对校；noDegree 只印宿名，没有印度数；absent 两种版本都没有印这颗星；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出"
+                    },
+                    "source": {
+                      "type": ["string", "null"],
+                      "enum": ["tushu", "ming", null],
+                      "description": "Edition the value is taken from: tushu, Gujin Tushu Jicheng; ming, the Ming printing; null where there is no value\n取值所据的版本：tushu 是《古今图书集成》，ming 是明刻本；没有取值的为 null"
+                    },
+                    "ming": {
+                      "type": ["string", "null"],
+                      "description": "Reading of the Ming printing, given only for collated positions; an empty string where nothing is printed, a mansion alone where no degree is printed, null where illegible or not collated\n明刻本所印，只有对校过的才写；空串是没有印，只有宿名的是没有印度数，认不清或没有对校的为 null"
+                    },
+                    "emended": {
+                      "type": ["string", "null"],
+                      "description": "Corrected mansion and degree where the book is in error; null otherwise\n原书印错的，校正后的宿与度；没有校正的为 null"
+                    },
+                    "basis": {
+                      "type": ["string", "null"],
+                      "description": "Grounds for the correction, in Chinese\n校正的依据"
+                    },
+                    "basisEn": {
+                      "type": ["string", "null"],
+                      "description": "Grounds for the correction, in English\n校正依据的英文"
                     },
                     "doubtful": {
                       "type": "boolean",
-                      "description": "The two passes agree, but one of them marked the print as unclear\n两遍读数相同，但有一遍记了字迹不清"
+                      "description": "The print remains doubtful\n字迹仍有疑问"
                     },
                     "readings": {
                       "type": "array",
@@ -185,7 +206,7 @@
                       "description": "What the first and second pass read; null where a pass read nothing, ? where a character is unclear\n第一遍、第二遍各读成什么；null 是那一遍没有读出，? 是认不清"
                     }
                   },
-                  "required": ["star", "mansion", "degree", "palace", "status", "doubtful", "readings"],
+                  "required": ["star", "mansion", "degree", "palace", "status", "source", "ming", "emended", "basis", "basisEn", "doubtful", "readings"],
                   "additionalProperties": false
                 },
                 "description": "The eleven luminaries\n十一曜"

@@ -3,8 +3,8 @@
   "id": "methods",
   "title": "命宫、命度与紫炁的起法",
   "titleEn": "Rules for the life palace, the life degree and Ziqi",
-  "version": "1.0.0",
-  "generated": "2026-12-22",
+  "version": "1.1.0",
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "attribution": "GoodStar (https://goodstar.app)；原文出自《张果星宗》《星学大成》《明史》",
   "items": [
@@ -39,8 +39,8 @@
       "name": "命度",
       "method": "用量天尺推：一、求太阳在黄道宿度上的宿与入宿度数。二、取量天尺，尺上各宿的起止度数见 life-degree-ruler。三、在尺上找到太阳那一宿那一度。四、命宫的地支比太阳宫往后数几宫，就在尺上往回移几个 30 度。五、移到的那一点是哪一宿几度，就是命度。",
       "methodEn": "The life degree is read off a graduated ruler (量天尺): (1) find the mansion of the Sun and its degree in that mansion on the ecliptic scale; (2) take the ruler, on which the limits of the 28 mansions are given in life-degree-ruler; (3) mark the same mansion and degree on the ruler; (4) move back by 30° for each palace counted forward from the Sun's palace to the life palace; (5) the mansion and degree at that point are the life degree.",
-      "decided": "尺上各宿取赤道宿度，是 GoodStar 定的，书里没有写明。依据是《郑氏星案》四十张盘：拿图上印的日度推命度，与图上印的命度相比，日度两遍读数相同的 35 张里相差 1 度以内的，取赤道宿度有 26 张，取黄道宿度有 11 张。",
-      "decidedEn": "That the ruler carries equatorial widths is GoodStar's decision; the books do not say so. It rests on the forty charts of Zheng's Case Book: starting from the printed degree of the Sun, the printed life degree is reproduced to within 1° with equatorial widths in 26, and with ecliptic widths in 11, of the 35 charts whose Sun was read identically in both passes.",
+      "decided": "尺上各宿取赤道宿度，是 GoodStar 定的，书里没有写明。依据是《郑氏星案》四十张盘：拿图上印的日度推命度，与图上印的命度相比，四十张里相差 1 度以内的，取赤道宿度有 28 张，取黄道宿度有 14 张。",
+      "decidedEn": "That the ruler carries equatorial widths is GoodStar's decision; the books do not say so. It rests on the forty charts of Zheng's Case Book: starting from the printed degree of the Sun, the printed life degree is reproduced to within 1° with equatorial widths in 28, and with ecliptic widths in 14, of the forty charts.",
       "sources": [
         {
           "book": "张果星宗",
@@ -103,8 +103,8 @@
       },
       "method": "紫炁从箕宿初度起，顺行，沿黄道宿度匀速，二十八日行一古度，10227.1792 日一周。d 是所求时刻的 UT 儒略日减历元（shoushi-mansions 的 epochJdUt），(1256.5224 + d) 除以 10227.1792 取余，再除以 10227.1792、乘 360，是离箕宿初度的度数，从箕宿起照黄道宿度依次减去，得宿与入宿的度数。",
       "methodEn": "Ziqi starts from the beginning of 箕 and moves forward at a uniform rate along the ecliptic mansion scale: 28 days per ancient degree, 10227.1792 days per revolution. With d = Julian Day (UT) minus epochJdUt of shoushi-mansions, the remainder of (1256.5224 + d) divided by 10227.1792, divided by 10227.1792 and multiplied by 360, is the distance in degrees from the start of 箕; subtract the ecliptic widths one by one, starting with 箕.",
-      "decided": "紫炁与各宿的相对位置不随岁差改变，是 GoodStar 照「紫氣宿次日分立成」定的，书里没有明说。历元时的 1256.5224 日由《明史》大统历的数推回：洪武十七年甲子上距至元辛巳一百〇三年，1256.5224 + 103 × 365.2425 = 38876.4999，减去三周 30681.5376，得 8194.9623，与《明史》相同。紫炁没有对应的天体，推到现代的位置没有办法用观测验证。《郑氏星案》里紫炁两遍读数相同的 21 张，算出的宿全部相同，18 张相差不到 2 度，这只验证了元代。",
-      "decidedEn": "That Ziqi keeps its place relative to the mansions regardless of precession is GoodStar's decision, based on the table 紫氣宿次日分立成; the books do not state it. The 1256.5224 days at the epoch are worked back from the Datong calendar in Ming Shi: Hongwu 17 is 103 years after the epoch, 1256.5224 + 103 × 365.2425 = 38876.4999, and subtracting three revolutions (30681.5376) gives 8194.9623, the figure in Ming Shi. Ziqi has no physical counterpart, so its position in modern times cannot be checked by observation. In the 21 charts of Zheng's Case Book where both passes read Ziqi identically, the computed mansion is the same in all 21 and the degree is within 2° in 18; this tests the Yuan period only.",
+      "decided": "紫炁与各宿的相对位置不随岁差改变，是 GoodStar 照「紫氣宿次日分立成」定的，书里没有明说。历元时的 1256.5224 日由《明史》大统历的数推回：洪武十七年甲子上距至元辛巳一百〇三年，1256.5224 + 103 × 365.2425 = 38876.4999，减去三周 30681.5376，得 8194.9623，与《明史》相同。紫炁没有对应的天体，推到现代的位置没有办法用观测验证。《郑氏星案》里紫炁有取值的 38 张，算出的宿有 36 张相同，30 张相差不到 2 度，这只验证了元代。",
+      "decidedEn": "That Ziqi keeps its place relative to the mansions regardless of precession is GoodStar's decision, based on the table 紫氣宿次日分立成; the books do not state it. The 1256.5224 days at the epoch are worked back from the Datong calendar in Ming Shi: Hongwu 17 is 103 years after the epoch, 1256.5224 + 103 × 365.2425 = 38876.4999, and subtracting three revolutions (30681.5376) gives 8194.9623, the figure in Ming Shi. Ziqi has no physical counterpart, so its position in modern times cannot be checked by observation. In the 38 charts of Zheng's Case Book that give a position for Ziqi, the computed mansion is the same in 36 and the degree is within 2° in 30; this tests the Yuan period only.",
       "sources": [
         {
           "book": "明史",

@@ -3,14 +3,14 @@
   "id": "life-degree-ruler",
   "title": "量天尺",
   "titleEn": "Graduated ruler for the life degree (liangtian chi)",
-  "version": "1.0.0",
-  "generated": "2026-12-22",
+  "version": "1.1.0",
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "attribution": "GoodStar (https://goodstar.app)；原文出自《张果星宗》《星学大成》《元史》",
   "method": "尺长一周 360 度，以角宿初度为起点，依二十八宿的次序排列。width 为各宿的宽度，start、end 为该宿在尺上的起止度数。宽度由 shoushi-mansions 的赤道宿度乘以 360 ÷ 365.2575 得出。推命度的步骤见 methods 的 lifeDegree。",
   "methodEn": "The ruler is a full circle of 360°, starting at the beginning of 角 and carrying the 28 mansions in order. width is the width of a mansion; start and end are its limits on the ruler. Widths are the equatorial widths in shoushi-mansions multiplied by 360/365.2575. The procedure for the life degree is given under lifeDegree in methods.",
-  "decided": "尺上各宿取赤道宿度，是 GoodStar 定的，书里没有写明。依据是《郑氏星案》四十张盘：拿图上印的日度推命度，与图上印的命度相比，日度两遍读数相同的 35 张里相差 1 度以内的，取赤道宿度有 26 张，取黄道宿度有 11 张。",
-  "decidedEn": "That the ruler carries equatorial widths is GoodStar's decision; the books do not say so. It rests on the forty charts of Zheng's Case Book: starting from the printed degree of the Sun, the printed life degree is reproduced to within 1° with equatorial widths in 26, and with ecliptic widths in 11, of the 35 charts whose Sun was read identically in both passes.",
+  "decided": "尺上各宿取赤道宿度，是 GoodStar 定的，书里没有写明。依据是《郑氏星案》四十张盘：拿图上印的日度推命度，与图上印的命度相比，四十张里相差 1 度以内的，取赤道宿度有 28 张，取黄道宿度有 14 张。",
+  "decidedEn": "That the ruler carries equatorial widths is GoodStar's decision; the books do not say so. It rests on the forty charts of Zheng's Case Book: starting from the printed degree of the Sun, the printed life degree is reproduced to within 1° with equatorial widths in 28, and with ecliptic widths in 14, of the forty charts.",
   "mansions": [
     {
       "id": "jiao",
