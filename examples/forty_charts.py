@@ -1,4 +1,4 @@
-"""Check the rules in this package against the forty Yuan-dynasty charts.
+"""Check the rules in this package against the forty fourteenth-century charts.
 用本数据包重算《郑氏星案》四十盘的命宫、命度、起限岁数与紫炁。
 
 Needs Python 3.8+ and nothing else. Run from the root of the repository:

@@ -1,5 +1,16 @@
 # 版本记录 Changelog
 
+## 1.1.1 · 2026-12-25
+
+《郑氏星案》四十盘的全部星位与明刻本对校。All star positions of the forty charts collated with a Ming printing.
+
+- `ming` 字段补全：1.1.0 版未与明刻本对校的 318 项，173 项两版相同，95 项不同，50 项明刻本认不清。The field `ming` is now given throughout: of the 318 positions not collated in 1.1.0, the Ming printing agrees in 173, differs in 95 and is illegible in 50.
+- 第 19 盘罗睺，原书所印为井宿 1 度，1.1.0 版误录为斗宿 1 度，现照原书录入，斗宿 1 度改作校正值。Chart 19, Luohou: the book prints 井 1; 1.1.0 gave 斗 1, which is now the corrected value.
+- 第 27 盘罗睺，补出取值斗宿 22 度，存疑。Chart 27, Luohou: the value 斗 22 is supplied and marked doubtful.
+- 第 10 盘太阳，明刻本此字刻作「元」，当读为「九」，依据写详，取值不变。Chart 10, Sun: the character in the Ming printing is cut as 元 and is to be read 九; the grounds are given in full and the value is unchanged.
+- 第 35 盘太阳，明刻本所印为轸宿 4 度，1.1.0 版误记为 14 度，校正值不变，依据改正。第 23、37 盘的依据一并写详。Chart 35, Sun: the Ming printing has 轸 4, not 14 as stated in 1.1.0; the correction stands and its grounds are revised. The grounds for charts 23 and 37 are given more fully.
+- 第 8、31 盘的出生年为 1376 年，已入明代，说明文字改作「元代与明初」。Charts 8 and 31 date from 1376, in the early Ming; the notes now say so.
+
 ## 1.1.0 · 2026-12-25
 
 《郑氏星案》四十盘的星位与明刻本对校。The star positions of the forty charts collated with a Ming printing.

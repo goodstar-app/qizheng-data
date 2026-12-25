@@ -180,7 +180,7 @@
                     },
                     "ming": {
                       "type": ["string", "null"],
-                      "description": "Reading of the Ming printing, given only for collated positions; an empty string where nothing is printed, a mansion alone where no degree is printed, null where illegible or not collated\n明刻本所印，只有对校过的才写；空串是没有印，只有宿名的是没有印度数，认不清或没有对校的为 null"
+                      "description": "Reading of the Ming printing; an empty string where neither mansion nor degree is printed, a mansion alone where no degree is printed, null where illegible\n明刻本所印；空串是没有印宿与度，只有宿名的是没有印度数，认不清的为 null"
                     },
                     "emended": {
                       "type": ["string", "null"],

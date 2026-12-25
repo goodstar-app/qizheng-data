@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | English
 
-This dataset contains the mansion widths, the graduated ruler for the life degree (量天尺), rules and tables used in casting charts in Qizheng Siyu (七政四余, "Seven Governors and Four Remainders"), together with transcriptions of the forty Yuan-dynasty charts in *Zheng's Case Book* (郑氏星案). Every entry cites its source. The dataset is compiled by [GoodStar](https://goodstar.app), whose chart program uses the same tables. Positions of the Sun, Moon and planets must be computed from an ephemeris.
+This dataset contains the mansion widths, the graduated ruler for the life degree (量天尺), rules and tables used in casting charts in Qizheng Siyu (七政四余, "Seven Governors and Four Remainders"), together with transcriptions of the forty fourteenth-century charts in *Zheng's Case Book* (郑氏星案). Every entry cites its source. The dataset is compiled by [GoodStar](https://goodstar.app), whose chart program uses the same tables. Positions of the Sun, Moon and planets must be computed from an ephemeris.
 
-Version 1.1.0, 2026-12-25. Licensed under [CC BY 4.0](LICENSE).
+Version 1.1.1, 2026-12-25. Licensed under [CC BY 4.0](LICENSE).
 
 ## Overview of Qizheng Siyu
 
@@ -61,11 +61,11 @@ Names of stars, mansions, palaces and spirit stars are given in simplified Chine
 
 *Zheng's Case Book* is the work of Zheng Xicheng of Wenzhou and survives in *Gujin Tushu Jicheng*. It contains forty charts, with inferred birth years between 1312 and 1376. In `data/zheng-charts.json`, `printed` records the values printed in the book and `inferred` the birth times derived from them. A link to the scan is given for each chart.
 
-The printed values were transcribed from the scans twice by an AI model and checked against the scans by a human reader. The 118 star positions where the two transcriptions differed, or where the print was unclear or doubtful, were then collated by an AI model with a Ming printing, [*Guo lao xing zong ming ge da quan*](https://babel.hathitrust.org/cgi/pt?id=mdp.39015088726438). The value given is that of *Gujin Tushu Jicheng*, or of the Ming printing where the former is illegible, and the readings of both editions are recorded. Values are as printed. In 10 positions where the book is in error and an edition, the palace, the order within the palace, the width of the mansion or a commentary allows a correction, `emended` gives the corrected value and `basisEn` the grounds.
+The printed values were transcribed from the scans twice by an AI model and checked against the scans by a human reader. All star positions were then collated by an AI model with a Ming printing, [*Guo lao xing zong ming ge da quan*](https://babel.hathitrust.org/cgi/pt?id=mdp.39015088726438). The value given is that of *Gujin Tushu Jicheng*, or of the Ming printing where the former is illegible, and the readings of both editions are recorded. The 119 positions where the two transcriptions differed, or where the print was unclear or doubtful, have the `status` `collated`, `noDegree` or `absent`. On the other 318 both transcriptions agree; the Ming printing has the same reading in 173, a different one in 95, and is illegible in 50. Values are as printed. In 11 positions where the book is in error and an edition, the palace, the order within the palace, the width of the mansion or a commentary allows a correction, `emended` gives the corrected value and `basisEn` the grounds.
 
 Birth dates for these charts have been worked out before: Li Guangpu, *Zhengshi xing'an xinquan* (Wuling, 1998), dated fifteen of them. The dates in this dataset were derived independently by GoodStar.
 
-The forty charts list 440 star positions. Of these, 430 have both a mansion and a degree. In 4 the book prints the mansion alone, 2 are printed in neither edition, and the remaining 4 are illegible and given as `null`. Of the 280 starting ages of the major limits, 219 have a value. The charts serve to select and test the mansion widths and rules, and are not an input to the casting of charts.
+The forty charts list 440 star positions. Of these, 431 have both a mansion and a degree. In 4 the book prints the mansion alone, 2 are printed in neither edition, and the remaining 3 are illegible and given as `null`. Of the 280 starting ages of the major limits, 219 have a value. The charts serve to select and test the mansion widths and rules, and are not an input to the casting of charts.
 
 Recomputing the charts from the tables in this dataset gives:
 
@@ -78,7 +78,7 @@ Recomputing the charts from the tables in this dataset gives:
 
 The computation is in `examples/forty_charts.py` (Python 3.8 or later).
 
-All forty charts are from the Yuan dynasty, and the comparison applies to the mansion widths and rules of that period. Ziqi corresponds to no celestial body, and its modern position has not been verified.
+All forty charts are from the Yuan and early Ming dynasties, and the comparison applies to the mansion widths and rules of that period. Ziqi corresponds to no celestial body, and its modern position has not been verified.
 
 ## Sources
 
@@ -103,7 +103,7 @@ The quoted historical texts are in the public domain.
 
 ## Citation
 
-> GoodStar. Qizheng Siyu Data, version 1.1.0. DOI: 10.5281/zenodo.25520778. https://goodstar.app
+> GoodStar. Qizheng Siyu Data, version 1.1.1. DOI: 10.5281/zenodo.25520778. https://goodstar.app
 
 Other citation formats can be generated from `CITATION.cff`.
 

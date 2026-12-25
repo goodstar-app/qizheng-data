@@ -52,7 +52,7 @@
 | `palace` | "子" / "丑" / "寅" / "卯" / "辰" / "巳" / "午" / "未" / "申" / "酉" / "戌" / "亥" / null | ✓ | Palace in which the star is printed<br>印在哪一宫 |
 | `status` | "agreed" / "collated" / "noDegree" / "absent" / "degreeDiffers" / "mansionDiffers" / "singleReading" / "unread" | ✓ | agreed: both passes agree; collated: settled by collating the two editions; noDegree: the mansion is printed without a degree; absent: the star is printed in neither edition; degreeDiffers: same mansion, different degree; mansionDiffers: different mansion; singleReading: read in one pass only; unread: read in neither pass<br>agreed 两遍相同；collated 经两种版本对校；noDegree 只印宿名，没有印度数；absent 两种版本都没有印这颗星；degreeDiffers 宿同度不同；mansionDiffers 宿不同；singleReading 只有一遍读出；unread 两遍都没有读出 |
 | `source` | "tushu" / "ming" / null | ✓ | Edition the value is taken from: tushu, Gujin Tushu Jicheng; ming, the Ming printing; null where there is no value<br>取值所据的版本：tushu 是《古今图书集成》，ming 是明刻本；没有取值的为 null |
-| `ming` | string / null | ✓ | Reading of the Ming printing, given only for collated positions; an empty string where nothing is printed, a mansion alone where no degree is printed, null where illegible or not collated<br>明刻本所印，只有对校过的才写；空串是没有印，只有宿名的是没有印度数，认不清或没有对校的为 null |
+| `ming` | string / null | ✓ | Reading of the Ming printing; an empty string where neither mansion nor degree is printed, a mansion alone where no degree is printed, null where illegible<br>明刻本所印；空串是没有印宿与度，只有宿名的是没有印度数，认不清的为 null |
 | `emended` | string / null | ✓ | Corrected mansion and degree where the book is in error; null otherwise<br>原书印错的，校正后的宿与度；没有校正的为 null |
 | `basis` | string / null | ✓ | Grounds for the correction, in Chinese<br>校正的依据 |
 | `basisEn` | string / null | ✓ | Grounds for the correction, in English<br>校正依据的英文 |

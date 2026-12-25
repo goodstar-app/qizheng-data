@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this dataset, please cite it as below.
 type: dataset
 title: 七政四余数表 Qizheng Siyu Data
-version: 1.1.0
+version: 1.1.1
 date-released: "2026-12-25"
 authors:
   - name: GoodStar
@@ -14,7 +14,7 @@ license: CC-BY-4.0
 abstract: >-
   Number tables and rules of Qizheng Siyu, the classical Chinese astrology of the seven governors and four remainders,
   each with its source: mansion widths and palace boundaries of the Shoushi calendar, the graduated ruler, rules for the life degree and Ziqi,
-  tables from Zhang Guo Xingzong and Xingxue Dacheng, transcriptions of forty Yuan-dynasty charts, determinative stars, and Delta T.
+  tables from Zhang Guo Xingzong and Xingxue Dacheng, transcriptions of forty fourteenth-century charts, determinative stars, and Delta T.
 keywords:
   - Qizheng Siyu
   - 七政四余

@@ -3,7 +3,7 @@
   "id": "delta-t",
   "title": "ΔT 逐年表",
   "titleEn": "Delta T by year",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "attribution": "GoodStar (https://goodstar.app)；1973 年及以前用 NASA Espenak-Meeus 公式，1974 年起用美国海军天文台的实测与预报",
