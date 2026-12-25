@@ -7,7 +7,7 @@ date-released: "2026-12-25"
 authors:
   - name: GoodStar
     website: https://goodstar.app
-doi: 10.5281/zenodo.25520779
+doi: 10.5281/zenodo.25520778
 repository-code: https://github.com/goodstar-app/qizheng-data
 url: https://goodstar.app
 license: CC-BY-4.0

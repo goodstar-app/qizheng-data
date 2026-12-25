@@ -93,8 +93,8 @@ Licensed under CC BY 4.0. Please credit GoodStar and link to https://goodstar.ap
 
 引用格式 Citation:
 
-> GoodStar，七政四余数表，版本 1.1.0，DOI: 10.5281/zenodo.25520779，https://goodstar.app
+> GoodStar，七政四余数表，版本 1.1.0，DOI: 10.5281/zenodo.25520778，https://goodstar.app
 
-> GoodStar. Qizheng Siyu Data, version 1.1.0. DOI: 10.5281/zenodo.25520779. https://goodstar.app
+> GoodStar. Qizheng Siyu Data, version 1.1.0. DOI: 10.5281/zenodo.25520778. https://goodstar.app
 
 勘误请提交至 [GitHub](https://github.com/goodstar-app/qizheng-data)。Corrections: [GitHub](https://github.com/goodstar-app/qizheng-data).
